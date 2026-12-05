@@ -18,6 +18,7 @@ To ensure the batteries used during competition, the batteries are replaced befo
 The team purchases 5-6 new batteries each season.
 A minimum of 4 healthy batteries is needed for each FRC event.
 All batteries are labeled with a serial number so they can uniquely identified.
+Old batteries are recycled.
 
 ### Using Batteries
 To prevent batteries from being overdischarged, care must be taken during robot testing and driver practice.
@@ -46,8 +47,21 @@ We now use an EXPO marker to indicate freshly charged batteries to prevent that 
 When taking a battery off the charger, we check that charge indicates the battery is full charged and we use a battery tester to also verify the charge state of the battery before marking it.
 
 ## Design Practices
-
 These are standard team design practices related to batteries.
+
+### Battery Mounting
+The battery must be mounted rigidly to the robot chassis so that it is accessible from the top side of the robot.
+Standard battery retention uses an aluminum strip held in place with two wings nuts on 10-32 studs.
+The bottom of the battery rests on a bracket securely mounted ot the robot chassis.
+
+#### Mounting under Robot
+The team does not mount the battery under the robot.
+During the 2023 season, the team mounted the battery under the robot.
+This decision caused numerous problems.
+In a couple of matches, the battery came loose during the match and was being pulled along behind the robot.
+It was time-consuming to reach under the robot to swap the batteries between matches.
+It was difficult to verify battery mounting when placing the robot on the field.
+As a result, the team decided to always located the battery on the top of the robot.
 
 ### SB120 connectors
 The team used to use 6 AWG wire and SB50 connectors with their batteries.  
@@ -58,7 +72,7 @@ This made a big improvement and eliminated the brown out problem.
 ### Battery Cable Length
 To minimize "IR" loss use the shortest feasible battery wires.
 
-### "IR" Loss
+#### "IR" Loss
 All wires at room temperature have a finite resistance.
 When current flows through a wire it develops a voltage drop along its length according to Ohm's Law.
 Ohm's Law state that voltage across a resistance (i.e. length of wire) is equal to the current flowing through the resistance times the value of the resistance.
@@ -74,5 +88,5 @@ For a robot, the voltage loss is seen as a reduction in the available battery vo
 ### Cable Lugs
 The change to 4 AWG stranded wire forced the team to find a replacement crimp on wire lug.
 This took longer than expected because the lugs available at AndyMark and Amazon were not compatible with our hydraulic crimp tool.
-Eventually, we found a lug made by Würth Elektronik we could purchase from Mouser.  
+Eventually, we found a lug made by Würth Elektronik we could purchase from Mouser.
 The manufacturer part number is [5580625](datasheets/Wurth%20WA-CLUG%204%20AWG%20M6%205580625.pdf) (Mouser P/N: [710-5580625](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/5580625?qs=lykWx4dhCCEDl15AgBRUJQ%3D%3D))
