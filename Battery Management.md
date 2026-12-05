@@ -2,7 +2,7 @@
 A collection of tips for managing batteries at Steel Ridge Robotics.
 
 ## Battery Management Policy
-The team follows a written [Battery Management Policy](Team%206343%20Battery%20Management%20Policy%20V2.0.pdf).
+The team follows a written [Battery Management Policy](policies/Team%206343%20Battery%20Management%20Policy%20V2.0.pdf).
 
 ## Battery Reliability
 The most important aspect of maintaining healthy batteries is keeping them charged.
@@ -60,7 +60,7 @@ To minimize "IR" loss use the shortest feasible battery wires.
 
 ### "IR" Loss
 All wires at room temperature have a finite resistance.
-When current flows through a wire it develops a voltage drop across it length according to Ohm's Law.
+When current flows through a wire it develops a voltage drop along its length according to Ohm's Law.
 Ohm's Law state that voltage across a resistance (i.e. length of wire) is equal to the current flowing through the resistance times the value of the resistance.
 
 $$
