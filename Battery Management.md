@@ -2,7 +2,7 @@
 A collection of tips for managing batteries at Steel Ridge Robotics.
 
 ## Battery Management Policy
-The team follows a written [battery management policy](Team%206343%20Battery%20Management%20Policy%20V2.0.pdf).
+The team follows a written [Battery Management Policy](Team%206343%20Battery%20Management%20Policy%20V2.0.pdf).
 
 ## Battery Reliability
 The most important aspect of maintaining healthy batteries is keeping them charged.
@@ -28,9 +28,16 @@ During actual driver practice we run timed matches on the driver station as much
 
 ### Charging Batteries at "The Forge"
 When not actively driving the robot, we maintain our batteries in a dedicated battery charge stand.
-During each robots practice, we pull the charge stand out of the storage closet and plug it in.
+During each robots practice, we pull the charger stand out of the storage closet and plug it in.
 We also periodically rotate the batteries on the charger.
-This includes pulling batteries out of the various robots maintained by the team and placing them on the charger,
+This includes pulling batteries out of the various robots maintained by the team and placing them on the charger.
+
+## Battery Safety
+During one season, two batteries where discovered to connected together on the charging stand.
+This represented a potential hazard so steps were taken to prevent a reoccurrence.
+* The battery charger stand is redesigned to so that the charger-side connectors look different from the battery-side connectors.
+* The team's battery policy was created.
+* A students who handle batteries are trained in proper handling procedures.
 
 ## Managing Batteries at Events
 During competition, we replace our battery between each match.
@@ -39,5 +46,33 @@ We now use an EXPO marker to indicate freshly charged batteries to prevent that 
 When taking a battery off the charger, we check that charge indicates the battery is full charged and we use a battery tester to also verify the charge state of the battery before marking it.
 
 ## Design Practices
-The 
 
+These are standard team design practices related to batteries.
+
+### SB120 connectors
+The team used to use 6 AWG wire and SB50 connectors with their batteries.  
+However, when the team switched from tank drive to swerve drive, the average load on the battery increased resulting in more frequent brown outs even when using freshly charged batteries.
+To reduce the "IR drop" across the battery cable and connector, the team switched to 4 AWG wire and SB120 connectors.
+This made a big improvement and eliminated the brown out problem.
+
+### Battery Cable Length
+To minimize "IR" loss use the shortest feasible battery wires.
+
+### "IR" Loss
+All wires at room temperature have a finite resistance.
+When current flows through a wire it develops a voltage drop across it length according to Ohm's Law.
+Ohm's Law state that voltage across a resistance (i.e. length of wire) is equal to the current flowing through the resistance times the value of the resistance.
+
+$$
+V = I * R
+$$
+
+Therefore, the larger the resistance the larger the voltage drop seen along the length of a wire for a given current.
+This is known colloquially as "IR" loss.
+For a robot, the voltage loss is seen as a reduction in the available battery voltage. 
+
+### Cable Lugs
+The change to 4 AWG stranded wire forced the team to find a replacement crimp on wire lug.
+This took longer than expected because the lugs available at AndyMark and Amazon were not compatible with our hydraulic crimp tool.
+Eventually, we found a lug made by Würth Elektronik we could purchase from Mouser.  
+The manufacturer part number is [5580625](datasheets/Wurth%20WA-CLUG%204%20AWG%20M6%205580625.pdf) (Mouser P/N: [710-5580625](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/5580625?qs=lykWx4dhCCEDl15AgBRUJQ%3D%3D))
