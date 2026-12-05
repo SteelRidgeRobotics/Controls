@@ -64,13 +64,13 @@ It was difficult to verify battery mounting when placing the robot on the field.
 As a result, the team decided to always located the battery on the top of the robot.
 
 ### SB120 connectors
-The team used to use 6 AWG wire and SB50 connectors with their batteries.  
+The team used to use 6 AWG wire and SB50 connectors with their batteries.
 However, when the team switched from tank drive to swerve drive, the average load on the battery increased resulting in more frequent brown outs even when using freshly charged batteries.
 To reduce the "IR drop" across the battery cable and connector, the team switched to 4 AWG wire and SB120 connectors.
 This made a big improvement and eliminated the brown out problem.
 
 ### Battery Cable Length
-To minimize "IR" loss use the shortest feasible battery wires.
+To minimize "IR" loss use the shortest feasible battery wires on the robot.
 
 #### "IR" Loss
 All wires at room temperature have a finite resistance.
