@@ -4,6 +4,7 @@ A collection of documentation related to control system of Steel Ridge robots.
 ## Topics
 These are the controls topics documented on this site.
 * [Battery Management](Battery%20Management.md)
+* [CAN Bus and Power Wiring Reliability](CAN%20Bus%20and%20Power%20Wiring%20Reliability.md)
 
 ## QR Code
 This QR code links to the [latest version](https://github.com/SteelRidgeRobotics/Controls) of this documentation.
