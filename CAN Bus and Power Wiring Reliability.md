@@ -74,6 +74,10 @@ In addition, the team follows these general design guidelines to increased relia
 ### Battery
 See the separate [Battery Management document](Battery%20Management.md).
 
+### Main Circuit Breaker
+The team always uses a **new** circuit breaker when building a new competition robot.
+Cycling a circuit breaker slowly wears out the switch mechanism, so reusing circuit breakers can eventually lead to nuisance trips or increased IR loss.
+
 ### Wire Gauge
 The team uses the following standardized wire sizes on a robot.
 * 2/10/20 Amp Circuits - 18 AWG stranded wire
@@ -113,3 +117,5 @@ The mechatronics subteam needs to actively provide feedback early in the design 
 
 ## Documentation
 The controls subsystem must be adequately described in a controls document for the robot design binder.
+
+Example Coming Soon...
