@@ -354,7 +354,7 @@ SLA Battery: 8 V - 13 V
 
 ```
 
-### 18.7 Other Electrical Devices
+### 18.8 Other Electrical Devices
 
 - Add a table for devices such as the radio, VRM, Limelights, USB hub, and lights.
 - Record each device's power source, PDP port, and breaker or fuse rating.
@@ -362,7 +362,7 @@ SLA Battery: 8 V - 13 V
 - Describe the Steel Ridge CAN wire-color and Molex SL pin standards.
 - Include wiring diagrams or links to the approved wiring drawings.
 
-### 18.8 Software Design
+### 18.9 Software Design
 
 - Identify the programming language and robot software framework.
 - Describe the main software subsystems and their related mechanisms.
@@ -371,7 +371,7 @@ SLA Battery: 8 V - 13 V
 - Include a software-version table for the controller image, framework, radio, motor-control library, and major packages.
 - Record motor-controller and sensor firmware versions in their device tables.
 
-### 18.9 References and Design Review
+### 18.10 References and Design Review
 
 - Link to the current FRC game manual and key manufacturer documents.
 - Link to the final CAD assembly, wiring diagrams, and robot code.
@@ -386,7 +386,7 @@ SLA Battery: 8 V - 13 V
 
 These quick-reference patterns are for planned hardware. Check the installed model and firmware before diagnosing a fault. **TBD** means the team must verify the indicator on real hardware.
 
-### 5.1 Controller, Radio, and Vision
+### 19.1 Controller, Radio, and Vision
 
 | Hardware | Pattern | Meaning |
 | --- | --- | --- |
@@ -398,7 +398,7 @@ These quick-reference patterns are for planned hardware. Check the installed mod
 | Limelight 4 | TBD | Check power, Ethernet, and vision telemetry. |
 | USB hub | TBD | Depends on selected hub model. |
 
-### 5.2 Power and CAN Devices
+### 19.2 Power and CAN Devices
 
 | Hardware | Pattern | Meaning |
 | --- | --- | --- |
