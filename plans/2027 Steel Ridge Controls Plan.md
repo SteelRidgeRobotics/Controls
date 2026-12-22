@@ -1,0 +1,566 @@
+# Revised 2027 Steel Ridge Controls Plan
+
+**Last Updated:** December 20, 2026  
+**Document Status:** Draft
+
+The following plan highlights design elements that will be incorporated into the 2027 competition robot for FIRST BIOCORE.  In all cases, the controls design will conform with the rules specified in the game manual.  The contents of this plan are subject to change.
+
+## 0 Open Questions
+
+- **Ferrules:** Which ferrules or other approved wire terminations will the team use?
+- **Swerve connectors:** Will each swerve module use three separate service connectors? Confirm the connector layout without adding unwanted joints to motor power wiring.
+- **CANivore:** Will the robot use any CANivores, or only SystemCore CAN ports?
+- **SystemCore pinouts:** Verify physical CAN pin numbering and any other ports used.
+- **Indicator lights:** Confirm TBD status patterns for the installed hardware.
+
+## 1 Major Components
+
+The following major components make up the robot control system.
+
+* Limelight System Core  
+* Main Breaker  
+* Pigeon  
+* 2x CANivore  
+* Vivid Hosting FRC Radio  
+* Power Distribution Panel 2  
+* VRM  
+* Limelight 4  
+* Kraken X60 Motor  
+* Kraken X44 Motor  
+* CANdi  
+* CANrange  
+* CANcoder  
+* ThroughBore CANcoder  
+* USB Hub
+
+## 2 Limelight System Core 
+
+The System Core robot controller must be located so that it is easily accessible while setting up the robot on the game field.
+
+
+## 3 SystemCore Connector Pinouts
+
+The SystemCore must be easy to reach during field setup. Beta hardware uses **2-pin gold-plated Molex SL** CAN connectors. Older alpha documents list Weidmüller connectors. Verify the production hardware before making cables. [Chief Delphi hardware discussion](https://www.chiefdelphi.com/t/systemcore-biocore-2027-model-3d/526235).
+
+### 3.1 SystemCore CAN Ports
+
+| SystemCore physical pin | Signal | Wire color |
+| --- | --- | --- |
+| TBD | CAN Low | Green |
+| TBD | CAN High | Yellow or approved bus color |
+
+### 3.2 Steel Ridge 2-Pin to 3-Pin CAN Adapter
+
+| Steel Ridge pin | Signal | Color | SystemCore pin |
+| --- | --- | --- | --- |
+| 1 | CAN Low | Green | TBD |
+| 2 | NC (not connected) | No wire | None |
+| 3 | CAN High | Yellow, orange, purple, etc. | TBD |
+
+Use gold-plated mating contacts. Confirm pin numbers and latch orientation on actual hardware. Check each adapter for correct continuity, an open pin 2, and no shorts.
+
+### 3.3 Other SystemCore I/O
+
+| Port | Signal | Physical pin |
+| --- | --- | --- |
+| Smart I/O | Signal | TBD |
+| Smart I/O | 3.3 V | TBD |
+| Smart I/O | Ground | TBD |
+| I²C | SDA | TBD |
+| I²C | SCL | TBD |
+| I²C | 3.3 V | TBD |
+| I²C | Ground | TBD |
+| RSL | Output | TBD |
+| RSL | Return | TBD |
+| Power / MotionCore bridge | Power and CAN as applicable | TBD |
+
+Record verified pinouts and connector-face photos in the design binder.
+
+## 4 Wiring and Battery Reliability
+
+This section sets the team's basic rules for building reliable wiring and handling batteries. These practices help prevent loose connections, reduce voltage loss, and make problems easier to find. Students should follow them during design, assembly, and inspection.
+
+- Students making controls cables must complete team controls certification.
+- Use the correct crimp tool and inspect every crimp.
+- Use keyed Molex SL CAN connectors with matching contact plating.
+- Keep drivetrain CAN separate from other CAN devices.
+- Use daisy-chain CAN wiring with 120-ohm termination at both ends.
+- Keep connectors out of moving e-chains.
+- Plan protected, serviceable cable routes before assembly.
+- Label both ends of each cable with its function and port number.
+- Keep the PDP, breaker, radio, RSL, and USB hub easy to reach.
+- Secure radio and USB cables and protect connectors from impacts.
+- Use 4 AWG battery wire and SB120 connectors; keep battery cables short.
+- Mount the battery securely with access from above, not below the robot.
+- Use the team's battery bracket and retaining strip with two wing nuts.
+- Replace the battery after each match; test it before marking it charged.
+- Avoid deep discharge during practice; rotate batteries onto the charger.
+
+## 5 Main Breaker
+
+The 120A main breaker must be located so that it is easily accessible while setting up the robot on the game field.  I must be located so the robot can be disabled without requiring a person to stick there hand into the robot.  Only a **new** 120A main breaker will be used on the robot.
+
+## 6 CTRE Pigeon
+
+The Pigeon must be located on the belly pan as close to the center of the robot, as defined by the location of the swerve drive modules, as possible.
+
+## 7 CTRE CANivore
+
+The System Core provides multiple CAN Bus interfaces, and starting in 2028, the Carnivore will not be allowed to be used for motor control.  
+Are we planning to use the CANivore this season?
+
+## 8 CTRE Power Distribution Panel 2
+
+The power distribution panel (PDP 2\) will be used for distribution of battery voltage to the other robot components.  This must be accessible during robot inspection.  
+
+**Note:** Consider routing cable assembled under the PDP 2 to improve accessibility during robot inspection.
+
+## 9 Vivid Hosting FRC Radio
+
+The Vivid-Hosting VH-109 radio will use a **passive PoE injector** connected to the radio's **RIO** Ethernet port. The injector must receive power directly from a power distribution (PD) device. Under the 2026 REBUILT manual, rules **R616–R617**, the radio power source must connect to a non-switched PD output protected by a **10 A fuse or circuit breaker**, with no other load on that circuit. Rule R616 also permits direct wiring from the PD to the radio's 12 V input, or both methods. **Do not use the older VRM-to-radio arrangement.** Check the 2027 game manual before building the robot. [2026 REBUILT Game Manual, R616–R617](https://firstfrc.blob.core.windows.net/frc2026/Manual/2026GameManual.pdf).
+
+## 10 Limelight 4
+
+The Limelight 4 is a vision coprocessor to support autonomous navigation of the robot.  The Limelights will be connected to the AUX ports on the FRC Radio.  Each Limelight will be powered by a dedicated port on the PDP.
+
+## 11 CTRE Voltage Regulator Module
+
+The CTRE Voltage Regulator Module (VRM) provides regulated **12 V** and **5 V** power for sensors and other approved low-power devices. The following rules apply to the VRM described in the [CTRE VRM User's Guide](https://ctre.download/files/user-manual/VRM%20User's%20Guide.pdf). Confirm the exact hardware revision before wiring.
+
+- Disconnect the robot battery before adding or changing VRM wiring.
+- Power the VRM from a protected PDP output. The CTRE guide specifies a **20 A fused PDP supply** for this VRM; confirm the 2027 game rules and the installed PDP 2 output before connecting it.
+- Connect positive and negative wires to the marked terminals. Check polarity before powering on.
+- Use wire that fits the VRM's Weidmüller terminals: **16–24 AWG**, according to the CTRE guide.
+- Choose the correct output for each device: **12 V/500 mA**, **12 V/2 A peak**, **5 V/500 mA**, or **5 V/2 A peak**.
+- Keep the combined load on each 500 mA rail at or below **500 mA**.
+- Keep continuous current on each 2 A rail at or below **1.5 A**; **2 A is a peak rating**, not a continuous rating.
+- Add up the current used by every device on each rail before wiring it.
+- Do not connect a device to a rail with the wrong voltage.
+- Check the VRM status LEDs during testing. The 500 mA rail LEDs show when those channels are powered, but **do not show whether a 2 A rail is current-limited**.
+- Do **not** power the VH-109 radio through the VRM. Use the passive PoE connection described in the radio section and verify the 2027 rules.
+- Record VRM output assignments and estimated current loads in the wiring diagram.
+
+## 12 Kraken x60 and x44 Motors
+
+## 13 Swerve Drive Modules
+
+Since driving is the most critical robot function, special consideration is provided for swerve drive control and power distribution.
+
+### 13.1 Swerve Motors
+
+Each swerve module is driven by a Kraken X60 motor and Kraken X44, a drive motor and a steering motor, respectively.  Except for the termination at the motor, each motor is connected to the PDP through a single continuous wire harness without any series connectors.  The termination at the motor consists of a \#4 and \#6 crimp-on ring terminals.  All connections to the motor must include split lock washers to prevent the screws retaining the ring terminals from backing out the motor.  Each drive motor is protected by a 40A circuit breaker, and each steering motor is protected by a 40A circuit breaker.  The drive motor power supply wires between the PDP2 and drive motor will be made as short and direct as possible.
+
+### 13.2 Pigeon & CANivore
+
+The Pigeon and CANivore are powered through a 18 AWG wire from the 12V, 500mA VRM output.  This supply is dedicated for these functions, so no other devices may be powered from the 12V, 500mA VRM output.
+
+### 13.3 CANcoders
+
+The CANcoders used on the swerve drive modules are powered from the 5V, 500mA VRM output.  This supply is dedicated for this function, so no other devices may be powered from the 5V, 500mA VRM output.
+
+## 14 NeoPixel LEDs
+
+One or more strings of WS2812B NeoPixel multicolor LEDs may be included on the robot.  The NeoPixel strips will be powered from the 5V, 2A VRM output, which can potentially support up to 3 LED strips.  Additional LED strips will require additional VRMs.
+
+## 15 Cable Assemblies
+
+Cable assemblies consist of a collection of wires and connectors.  They consist of both power distribution and data cables that connect various robot control elements together.
+
+## 16 Wire
+
+The robot will be wired using stranded wire of varying gauges as described in the following table.  All cable assemblies will be strain relieved by securing them to the robot structure.
+
+| AWG | Color | Protection | Application |
+| :---- | :---- | :---- | :---- |
+| 4 AWG | Red / Black | 120 A | Battery Connection |
+| 10 AWG | Red / Black | 40 A / 30 A | Motor Controller / Motor |
+| 18 AWG | Red / Black | 10 A / 20 A | RoboRIO Power, VRM Power, Radio Power |
+| 22 AWG | Red / Black | N/A | RSL Power |
+| 22 AWG | Green / Yellow | N/A | CAN Bus (CTRE wire only) |
+| 22 AWG | Red / White / Black | N/A | PWM Control / Sensors |
+
+### 16.1 Ethernet Cables
+
+Only new Ethernet cables will be used on the robot.
+
+### 16.2 USB Cables
+
+A USB cable will be required to connect the CANivore to the roboRIO.
+
+### 16.3 CAN Bus
+
+CAN Bus cables will use Molex SL 2.0, 3-position latching connectors.  For the Steel Ridge 3-pin harness, **pin 1 is green (CAN Low), pin 2 is NC, and pin 3 is CAN High** (yellow, orange, purple, or another approved bus color).
+
+Plan separate CAN buses, with the drivetrain on a dedicated bus. The final number of buses and whether CANivore is used remain open. The original design proposed a bus originating at the CANivore and is dedicated for swerve drive control only.  This includes one Kraken X60 motor, one Kraken x44 motor, and one CANcoder on each swerve module and the Pigeon.  Other buses control non-drivetrain CAN devices.  The wire assemblies of the two buses are marked so they can be easily distinguished from each other.
+
+## 17 Connectors
+
+### 17.1 SB120 Battery Connectors
+
+All robot batteries will use 4 AWG wire and SB-120 connectors.  The wire routing between the battery and PDP will be made as short and direct as possible.  Buy 5–6 new batteries each season before competition. Bring at least four healthy, tested, serial-numbered batteries to each event.
+
+### 17.2 Anderson Powerpole PP45 & PP15 Connectors
+
+**Zip ties are required on all PP45 connections** to help keep the connectors together. Install ties so they do not pull on wires or damage the housings. Inspect the ties before every event.
+
+### 17.3 3M 381 Series Connectors
+
+### 17.4 Wire Ferrules
+
+**Open question:** Decide which wire ferrules to use, or whether a different approved termination is more reliable. Test candidate connections with the actual terminals before selecting a standard. Follow connector manufacturer instructions.
+
+### 17.5 Butt Splices
+
+### 17.6 Ring Terminals
+
+PVC-insulated wire is allowed but is not required. Select insulation based on flexibility, routing, durability, and current game rules.
+
+REV Robotics circuit breakers are preferred. CTRE circuit breakers are also allowed when their ratings and compatibility meet the game rules. Assign PDP ports to keep high-current wire runs short and **minimize IR (voltage) loss**; matching motor CAN IDs to PDP port numbers is not required.
+
+### 17.7 Molex SL Connectors
+
+Molex SL connectors are the team standard for CAN wiring. Use **keyed, latching housings** and **gold-plated contacts** that match the SystemCore CAN connectors. Use the correct Molex crimp tool and inspect each terminal before installing it.
+
+- SystemCore CAN ports use **2-pin Molex SL** connectors.
+- Steel Ridge CAN harnesses use **3-pin Molex SL** connectors.
+- On the team connector, **pin 1 = green CAN Low**, **pin 2 = NC**, and **pin 3 = CAN High** (yellow, orange, purple, or another approved bus color).
+- Use the documented 2-pin-to-3-pin adapter at each SystemCore CAN connection.
+- Keep the mating contacts' plating the same. Do not mate gold contacts with tin contacts.
+- Use positive-latch housings and terminal-position assurance (TPA) when supported.
+- Check the latch, wire strain relief, and continuity before installing each cable.
+- Do not place Molex SL connections inside moving e-chains.
+
+**Molex SL Connector Parts List (to be completed)**
+
+Record each approved connector housing, crimp contact, TPA insert, and other related part in the table below. Leave entries blank until the team confirms the parts.
+
+| Team Part Number | Manufacturer | MPN | Description |
+| --- | --- | --- | --- |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+|  |  |  |  |
+
+See [Limelight FIRST Control System Cable Specifications](https://downloads.limelightvision.io/documents/systemcore_motioncore_cable_specifications.pdf) for the connector and contact recommendations.
+
+## 18 Robot Mechatronics Design Specification
+
+The team must create a **Microsoft Word document** named **`2027 Robot Mechatronics Design Specification.docx`**. It will explain how the robot's mechanical systems, electrical controls, sensors, and software work together. Students and mentors should be able to use it to understand the design, find component information, and troubleshoot the robot.
+
+Use the 2026 *Mechanical Operations Engineering Design Specification* as the guide for the document's organization and level of detail. Describe the **actual 2027 robot**, not the 2026 mechanisms or component assignments. Keep the language clear and technical. Include drawings and tables where they make the design easier to understand.
+
+### 18.1 Document Format and Revision History
+
+- Create the document in Microsoft Word (`.docx`) using the required filename.
+- Include the Steel Ridge team name, robot name, season, document title, and status.
+- Include a revision-history table with **revision, description, author, and date**.
+- Add a table of contents that uses Word heading styles.
+- Use numbered headings and consistent names for components and mechanisms.
+- Add page numbers and captions for figures and tables.
+- Identify information that is not yet decided as **TBD**.
+
+### 18.2 Robot Description and Design Priorities
+
+- Explain the robot's main functions and overall design.
+- List the major mechanical systems and what each one does.
+- List design priorities in order, so the team can make trade-off decisions.
+- Identify important design limits, including size, weight, power, and service access.
+- Include an overall robot CAD image or labeled assembly view.
+
+### 18.3 Mechanical Design
+
+- Describe the chassis and swerve drive layout.
+- Identify the swerve module model and drive and steering gear ratios.
+- Describe each game-piece mechanism selected for the 2027 game.
+- Describe the climber or endgame mechanism, if used.
+- For each mechanism, explain the motion, power source, and drive method.
+- Record motor types, gear ratios, belts, chains, gears, and key dimensions.
+- Identify the sensors used by each mechanism.
+- Include labeled CAD views or drawings for complex mechanisms.
+- Explain how mechanisms can be accessed, adjusted, or repaired.
+
+### 18.4 Controls Design and Power Distribution
+
+- List all major controls hardware and its location on the robot.
+- Describe the SystemCore controller location, mounting, and power connection.
+- Describe the main breaker location and how it can be reached quickly.
+- Describe the battery mounting, connectors, and cable route to the PDP.
+- Describe the PDP 2 layout and how power circuits are assigned.
+- Explain that PDP port choices minimize wire length and IR voltage loss; CAN IDs do not need to match PDP ports.
+- List the VRM outputs used and the current budget for each output.
+- Describe the VH-109 radio and passive PoE injector connections.
+- Describe the Limelight cameras and their network and power connections.
+- Include a power distribution diagram and a CAN bus diagram.
+- Record SystemCore connector pinouts and any 2-pin-to-3-pin CAN adapters; mark unverified physical pins **TBD**.
+
+### 18.5 Motor Controller Table
+
+Include one row for **each motor**, following the document's motor controller table. Use these columns:
+
+| Function | Motor | Controller | Firmware | CAN bus | CAN ID | PDP port | Breaker / fuse |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+
+Use the actual 2027 motor assignments and protection values. 
+
+### 18.6 Sensor Table
+
+Include one row for **each external sensor**, following the sensor table. Use these columns:
+
+| Function | Sensor | Firmware | Related mechanism or motor | CAN bus | CAN ID / port | Power source |
+| --- | --- | --- | --- | --- | --- | --- |
+| TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+
+List built-in motor sensors separately or explain why they are not included in the table.
+
+### 18.7 Power Distribution Tree
+
+Include a power distribution tree using the following template:
+
+```text
+SLA Battery: 8 V - 13 V
+└── Main Breaker @ 120 A
+    └── PDP 2.0
+        ├── Port 0
+        │   └── 30 A ──► Kraken x44 Motor: Left Steering
+        ├── Port 1  
+        │   └── 40 A ──► Kraken x44 Motor: Left Drive
+        ├── Port 2  
+        │   └── Empty
+        ├── Port 3  
+        │   └── 20 A ──► VRM
+        │                 └── 12 V @ 2 A
+        │                 │   └── Passive PoE Cable
+        │                 └── 12 V @ 200 mA
+        │                 │   └── CANcoder: Left Front Steering
+        │                 │   └── CANcoder: Right Front Steering
+        │                 │   └── CANcoder: Left Rear Steering
+        │                 │   └── CANcoder: Right Rear Steering
+        │                 │   └── CANcoder: Left Steering
+        │                 └── 5 V @ 2 A
+        │                 │   └── Unused
+        │                 └── 5 V @ 200 mA
+        │                     └── Beam-Break Sensor
+        ├── Port 4 
+        │   └── Empty
+        ├── Port 5 
+        │   └── 10 A ──► System Core Robot Controller
+        │                 └── USB 0 @ TBD Amps
+        │                 └── USB 1 @ TBD Amps
+        │                 └── USB 2 @ TBD Amps
+        │                 └── USB 3 @ TBD Amps
+
+```
+
+### 18.7 Other Electrical Devices
+
+- Add a table for devices such as the radio, VRM, Limelights, USB hub, and lights.
+- Record each device's power source, PDP port, and breaker or fuse rating.
+- Identify CAN bus termination locations and connector types.
+- Describe the Steel Ridge CAN wire-color and Molex SL pin standards.
+- Include wiring diagrams or links to the approved wiring drawings.
+
+### 18.8 Software Design
+
+- Identify the programming language and robot software framework.
+- Describe the main software subsystems and their related mechanisms.
+- Explain how software uses motors, encoders, the Pigeon, and vision sensors.
+- Link to the competition robot source-code repository.
+- Include a software-version table for the controller image, framework, radio, motor-control library, and major packages.
+- Record motor-controller and sensor firmware versions in their device tables.
+
+### 18.9 References and Design Review
+
+- Link to the current FRC game manual and key manufacturer documents.
+- Link to the final CAD assembly, wiring diagrams, and robot code.
+- Review all motor, sensor, CAN ID, PDP port, and breaker assignments for consistency.
+- Check that drawings and tables match the robot as built.
+- Have students and mentors review the document before it is marked final.
+- Update the revision history whenever the robot design changes.
+
+**Deliverable:** Save the completed specification as **`2027 Robot Mechatronics Design Specification.docx`**. Keep the working document updated during the build season and publish a reviewed version before competition.
+
+## 19 Indicator Lights and Diagnostics
+
+These quick-reference patterns are for planned hardware. Check the installed model and firmware before diagnosing a fault. **TBD** means the team must verify the indicator on real hardware.
+
+### 5.1 Controller, Radio, and Vision
+
+| Hardware | Pattern | Meaning |
+| --- | --- | --- |
+| SystemCore STATUS / OLED | TBD | Check display and fault telemetry. |
+| RSL | Solid / blinking / off | Disabled / enabled / no power or wiring issue. |
+| VH-109 radio POWER | Green / off | Power present / no power. |
+| VH-109 SYSTEM | Solid green / 1 Hz blink / 20 Hz blink / 50 Hz blink | Field reachable / unreachable / firmware update / first boot. |
+| VH-109 2.4 GHz / 6 GHz | Solid green / solid blue | Wi-Fi available / 6 GHz connected. |
+| Limelight 4 | TBD | Check power, Ethernet, and vision telemetry. |
+| USB hub | TBD | Depends on selected hub model. |
+
+### 5.2 Power and CAN Devices
+
+| Hardware | Pattern | Meaning |
+| --- | --- | --- |
+| PDP 2.0 | TBD | Verify the exact model's fault indicators. |
+| VRM | Green output LEDs | Regulated output active; check actual voltage. |
+| Pigeon 2 | Off / alternating red / alternating green | No power / CAN issue / CAN active; see device guide for other states. |
+| CANdi | Off / alternating red / alternating green | No power / CAN issue / CAN active. |
+| CANrange | Off / alternating red / alternating orange / alternating green | No power / CAN issue / target outside threshold / target inside threshold. |
+| CANcoder | Slow bright red / fast bright red / orange / green | CAN issue / magnet out of range / reduced accuracy / magnet in range. |
+| Kraken X60 / X44 | TBD | Check Talon FX manual for firmware-specific codes. |
+| CANivore, if used | Green or red STAT patterns | Check CTRE guide for USB, CAN, and power states. |
+| ThroughBore CANcoder | TBD | Verify the exact product. |
+| NeoPixel LEDs | Software controlled | Team code defines the meaning. |
+
+References: [WPILib status light guide](https://docs.wpilib.org/en/stable/docs/hardware/hardware-basics/status-lights-ref.html), [CTRE Phoenix 6](https://v6.docs.ctr-electronics.com/).
+
+alled hardware.
+
+
+## 20 Design Review Checklist
+
+Complete before releasing drawings for fabrication.
+
+### 20.1 Rules and Architecture
+
+- [ ] Review the 2027 FRC game manual.
+- [ ] Confirm SystemCore and radio rules.
+- [ ] Confirm passive PoE wiring follows current rules.
+- [ ] Select SystemCore CAN ports.
+- [ ] Decide whether CANivore is needed.
+- [ ] Assign a dedicated drivetrain CAN bus.
+- [ ] Assign CAN IDs to each device.
+- [ ] Draw each CAN bus.
+- [ ] Mark both 120-ohm CAN terminations.
+- [ ] Choose a color or label for each CAN bus.
+
+### 20.2 Connectors and Harnesses
+
+- [ ] Verify SystemCore CAN High physical pin.
+- [ ] Verify SystemCore CAN Low physical pin.
+- [ ] Photograph SystemCore connector orientation.
+- [ ] Confirm gold-plated Molex contacts.
+- [ ] Draw the 2-pin to 3-pin adapter.
+- [ ] Map green CAN Low to team pin 1.
+- [ ] Leave team pin 2 unconnected.
+- [ ] Map CAN High to team pin 3.
+- [ ] Plan an adapter continuity test.
+- [ ] Decide the swerve service connector layout.
+- [ ] Select ferrules or an approved alternative.
+- [ ] Choose the correct crimp tools.
+- [ ] Plan cable labels at both ends.
+- [ ] Plan wire strain relief.
+- [ ] Keep connectors out of moving chains.
+
+### 20.3 Power and Mechanical Layout
+
+- [ ] Confirm top-access battery mounting.
+- [ ] Review battery retention hardware.
+- [ ] Use 4 AWG battery wire and SB120 connectors.
+- [ ] Specify a new 120 A main breaker.
+- [ ] Make the breaker reachable from outside.
+- [ ] Assign PDP ports to minimize IR loss.
+- [ ] Check wire gauge for every circuit.
+- [ ] Check protection rating for every circuit.
+- [ ] Prefer REV breakers; allow compliant CTRE breakers.
+- [ ] Calculate the VRM load.
+- [ ] Confirm the passive PoE power source.
+- [ ] Check the radio cable route.
+- [ ] Check Limelight power wiring.
+- [ ] Keep the PDP visible for inspection.
+- [ ] Keep the USB hub accessible.
+- [ ] Protect connectors from impacts.
+- [ ] Require zip ties on PP45 connectors.
+
+### 20.4 Documentation and Training
+
+- [ ] Complete the cable routing drawing.
+- [ ] Complete the CAN wiring diagram.
+- [ ] Document verified SystemCore pinouts.
+- [ ] Confirm students completed controls certification.
+- [ ] Review crimp quality standards.
+- [ ] Review the indicator-light reference.
+- [ ] Assign owners to unresolved TBD items.
+- [ ] Add approved wiring drawings to the design binder.
+- [ ] Record review findings and owners.
+
+## 21 Robot Inspection Checklist
+
+Use this team checklist before official inspection; also follow the current FIRST inspection checklist.
+
+### 21.1 Before Power-On
+
+- [ ] Turn the robot off before checking wiring.
+- [ ] Inspect the battery case.
+- [ ] Test battery charge.
+- [ ] Confirm the battery serial number.
+- [ ] Check battery retention.
+- [ ] Confirm battery access from above.
+- [ ] Inspect SB120 connectors.
+- [ ] Inspect 4 AWG battery cables.
+- [ ] Check main breaker access.
+- [ ] Check high-current terminals.
+- [ ] Look for exposed copper.
+- [ ] Look for damaged insulation.
+- [ ] Check for sharp-edge contact.
+- [ ] Check connector impact protection.
+- [ ] Check PDP access.
+- [ ] Check **zip ties on every PP45 connection**.
+- [ ] Check PP45 ties do not strain wires.
+
+### 21.2 CAN and Low-Voltage Wiring
+
+- [ ] Check the verified SystemCore CAN pinout.
+- [ ] Check CAN Low connects to team pin 1.
+- [ ] Check team pin 2 is open.
+- [ ] Check CAN High connects to team pin 3.
+- [ ] Check CAN adapters for shorts.
+- [ ] Check CAN connector latches.
+- [ ] Check CAN wire labels.
+- [ ] Check CAN termination.
+- [ ] Check connectors are outside moving chains.
+- [ ] Check motor power connections.
+- [ ] Check regulated power wiring.
+- [ ] Check RSL connector retention.
+- [ ] Check radio cable retention.
+- [ ] Check passive PoE injector connections.
+- [ ] Check the radio power circuit protection.
+- [ ] Check Ethernet cable retention.
+- [ ] Check USB hub cable retention.
+
+### 21.3 Power-On and Communications
+
+- [ ] Power on in a safe test area.
+- [ ] Confirm SystemCore starts.
+- [ ] Check SystemCore fault messages.
+- [ ] Check the radio POWER indicator.
+- [ ] Confirm Driver Station communication.
+- [ ] Confirm the RSL shows disabled.
+- [ ] Check PDP fault indications.
+- [ ] Check VRM outputs.
+- [ ] Confirm expected CAN devices appear.
+- [ ] Check each CAN device ID.
+- [ ] Check for CAN errors.
+- [ ] Check Pigeon orientation readings.
+- [ ] Check swerve encoder readings.
+- [ ] Check Limelight communication.
+- [ ] Check vision telemetry.
+
+### 21.4 Functional Test and Sign-Off
+
+- [ ] Enable only in a safe test area.
+- [ ] Confirm the RSL shows enabled.
+- [ ] Test each drive motor at low power.
+- [ ] Test each steering motor at low power.
+- [ ] Check motor direction.
+- [ ] Check wire slack during movement.
+- [ ] Check wires clear moving parts.
+- [ ] Review logs for brownouts.
+- [ ] Review logs for controller resets.
+- [ ] Review logs for CAN faults.
+- [ ] Disable the robot after testing.
+- [ ] Record any defects.
+- [ ] Assign an owner to each defect.
+- [ ] Fix all inspection-blocking defects.
+- [ ] Record the date and reviewer.
