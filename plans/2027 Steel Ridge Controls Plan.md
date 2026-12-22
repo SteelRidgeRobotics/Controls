@@ -80,6 +80,8 @@ Record verified pinouts and connector-face photos in the design binder.
 
 This section sets the team's basic rules for building reliable wiring and handling batteries. These practices help prevent loose connections, reduce voltage loss, and make problems easier to find. Students should follow them during design, assembly, and inspection.
 
+For team-wide requirements that support this season's implementation, see the policy sections on [Controls Certification](../policies/Wiring%20Reliability.md#2-controls-certification), [CAN Bus](../policies/Wiring%20Reliability.md#21-can-bus), [cable pinout verification and testing](../policies/Wiring%20Reliability.md#22-cable-pinout-verification-and-testing), [power-circuit review](../policies/Wiring%20Reliability.md#33-circuit-by-circuit-power-review), [regulated power](../policies/Wiring%20Reliability.md#32-regulated-power-distribution), [PP45 retention](../policies/Wiring%20Reliability.md#34-pp45-connector-retention), and [inspection and defect follow-through](../policies/Wiring%20Reliability.md#6-inspection-testing-and-defect-follow-through).
+
 - Students making controls cables must complete team controls certification.
 - Use the correct crimp tool and inspect every crimp.
 - Use keyed Molex SL CAN connectors with matching contact plating.
