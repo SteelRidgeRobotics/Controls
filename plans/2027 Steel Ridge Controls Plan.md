@@ -19,6 +19,7 @@ The master instance of this document is located at [2027 Steel Ridge Controls Pl
 - **SystemCore pinouts:** What are the pinouts of the SystemCore I/O connectors?
 - **New CAN bus pinout:** If there is a new standard CAN bus pinout, should we adopt it this season?
 - **Neo Pixel:** Will the robot include any Neo Pixel LEDs?
+- **3M Link Connector:**  Which wire color is assigned to pin 1 of the #M Link connector?
 
 ## 1 Major Components
 
@@ -235,6 +236,11 @@ Wire ferrules are used to terminate 18 AWG wire at the VRM's Weidmüller termina
 
 Red butt splice connectors are used to join 22 AWG wire to 18 AWG wire. Strip off twice the normal amount of insulation from the 22 AWG wire and fold the wire in half length-wise before inserting it into the butt splice connector.
 
+| Distributor | Manufacturer | MPN | Description |
+| --- | --- | --- | --- |
+| Digikey 281-3066-ND | Weidmüller | 0462900000 | Wire Ferrule, 18 AWG, White |
+
+
 ### 17.6 Ring Terminals
 
 Ring terminals are used to attach wires to Kraken motors. Split lock washers must be used when attaching ring terminals to the Kraken motor. **DO NOT** use lock tight on electrical connections.
@@ -252,19 +258,16 @@ Molex SL connectors are the team standard for CAN wiring. Use **keyed, latching 
 - Check the latch, wire strain relief, and continuity before installing each cable.
 - Do not place Molex SL connections inside moving e-chains.
 
-**Molex SL Connector Parts List (to be completed)**
-
-**To Do:** Record each approved connector housing, crimp contact, TPA insert, and other related part in the table below. Leave entries blank until the team confirms the parts.
-
-| Team Part Number | Manufacturer | MPN | Description |
+| Distributor | Manufacturer | MPN | Description |
 | --- | --- | --- | --- |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-
+| Digikey WM2510-ND | Molex | 0016020102 | Connector terminal, female, tin, 22-24 AWG, Molex SL |
+| Digikey WM2517-ND | Molex | 0016020114 | Connector terminal, male, tin, 22-24 AWG, Molex SL |
+| Digikey WM2512-ND | Molex | 0016020103 | Connector terminal, female, **gold**, 22-24 AWG, Molex SL |
+| Digikey WM2515-ND | Molex | 0016020115 | Connector terminal, male, **gold**, 22-24 AWG, Molex SL |
+| Digikey WM2900-ND | Molex | 0050579402 | Connector receptical, 2 pos, latching, Molex SL |
+| Digikey WM2901-ND | Molex | 0050579403 | Connector receptical, 3 pos, latching, Molex SL |
+| Digikey WM2533-ND | Molex | 0701070001 | Connector plug, 2 pos, latching, Molex SL |
+| Digikey WM2534-ND | Molex | 0701070002 | Connector plug, 3 pos, latching, Molex SL |
 
 ## 18 Robot Mechatronics Design Specification
 
@@ -375,7 +378,23 @@ SLA Battery: 8 V - 13 V
 
 ```
 
-### 18.8 Other Electrical Devices
+### 18.8 CAN Bus Block Diagram
+
+If possible, include a block diagram that shows the signal connections between the System Core and its associated devices.
+
+```mermaid
+flowchart TD
+    Controller[System Core] <-->|CAN 0| CoderFR[Front Right CANcoder]
+    
+    Controller <-->|CAN 1| MotorElev1[Elevator Motor 1]
+    MotorElev1 <--> MotorElev2[Elevator Motor 2]
+
+    Controller <-->|CAN 2| MotorIntake[Intake Motor]
+    
+    Controller --> RSL[Robot Signal Light]
+```
+
+### 18.9 Other Electrical Devices
 
 - Add a table for devices such as the radio, VRM, Limelights, USB hub, and lights.
 - Record each device's power source, PDP port, and breaker or fuse rating.
@@ -383,7 +402,7 @@ SLA Battery: 8 V - 13 V
 - Describe the Steel Ridge CAN wire-color and Molex SL pin standards.
 - Include wiring diagrams or links to the approved wiring drawings.
 
-### 18.9 Software Design
+### 18.10 Software Design
 
 - Identify the programming language and robot software framework.
 - Describe the main software subsystems and their related mechanisms.
@@ -392,7 +411,7 @@ SLA Battery: 8 V - 13 V
 - Include a software-version table for the controller image, framework, radio, motor-control library, and major packages.
 - Record motor-controller and sensor firmware versions in their device tables.
 
-### 18.10 References and Design Review
+### 18.11 References and Design Review
 
 - Link to the current FRC game manual and key manufacturer documents.
 - Link to the final CAD assembly, wiring diagrams, and robot code.
