@@ -1,17 +1,24 @@
 # Revised 2027 Steel Ridge Controls Plan
 
-**Last Updated:** December 20, 2026  
+**Last Updated:** December 25, 2026  
 **Document Status:** Draft
 
 The following plan highlights design elements that will be incorporated into the 2027 competition robot for FIRST BIOCORE.  In all cases, the controls design will conform with the rules specified in the game manual.  The contents of this plan are subject to change.
 
-## 0 Open Questions
+## Changes to this Document
+
+The master instance of this document is located at [2027 Steel Ridge Controls Plan on GitHub](https://github.com/SteelRidge/SteelRidge/blob/main/plans/2027%20Steel%20Ridge%20Controls%20Plan.md).
+
+**All changes to this document** must be made to the master instance only, and all other copies of this document must not be modified directly.
+
+## Open Questions
 
 - **Ferrules:** Which ferrules or other approved wire terminations will the team use?
 - **Swerve connectors:** Will each swerve module use three separate service connectors? Confirm the connector layout without adding unwanted joints to motor power wiring.
 - **CANivore:** Will the robot use any CANivores, or only SystemCore CAN ports?
-- **SystemCore pinouts:** Verify physical CAN pin numbering and any other ports used.
-- **Indicator lights:** Confirm TBD status patterns for the installed hardware.
+- **SystemCore pinouts:** What are the pinouts of the SystemCore I/O connectors?
+- **New CAN bus pinout:** If there is a new standard CAN bus pinout, should we adopt it this season?
+- **Neo Pixel:** Will the robot include any Neo Pixel LEDs?
 
 ## 1 Major Components
 
@@ -57,7 +64,7 @@ The SystemCore must be easy to reach during field setup. Beta hardware uses **2-
 | 2 | NC (not connected) | No wire | None |
 | 3 | CAN High | Yellow, orange, purple, etc. | TBD |
 
-Use gold-plated mating contacts. Confirm pin numbers and latch orientation on actual hardware. Check each adapter for correct continuity, an open pin 2, and no shorts.
+If the robot will use a mix of 2-pin and 3-pin CAN bus connectors, an adapter cable will be required.  Use gold-plated mating contacts with the 2-pin connector. Confirm pin numbers and latch orientation on actual hardware. Check each adapter for correct continuity, an open pin 2, and no shorts.
 
 ### 3.3 Other SystemCore I/O
 
@@ -74,11 +81,9 @@ Use gold-plated mating contacts. Confirm pin numbers and latch orientation on ac
 | RSL | Return | TBD |
 | Power / MotionCore bridge | Power and CAN as applicable | TBD |
 
-Record verified pinouts and connector-face photos in the design binder.
-
 ## 4 Wiring and Battery Reliability
 
-This section sets the team's basic rules for building reliable wiring and handling batteries. These practices help prevent loose connections, reduce voltage loss, and make problems easier to find. Students should follow them during design, assembly, and inspection.
+This section sets the team's basic rules for building reliable wiring and handling batteries. These practices help prevent loose connections, reduce voltage loss, and make problems easier to find. Students and mentors should follow them during design, assembly, and inspection.
 
 For team-wide requirements that support this season's implementation, see the policy sections on [Controls Certification](../policies/Wiring%20Reliability.md#2-controls-certification), [CAN Bus](../policies/Wiring%20Reliability.md#21-can-bus), [cable pinout verification and testing](../policies/Wiring%20Reliability.md#22-cable-pinout-verification-and-testing), [power-circuit review](../policies/Wiring%20Reliability.md#33-circuit-by-circuit-power-review), [regulated power](../policies/Wiring%20Reliability.md#32-regulated-power-distribution), [PP45 retention](../policies/Wiring%20Reliability.md#34-pp45-connector-retention), and [inspection and defect follow-through](../policies/Wiring%20Reliability.md#6-inspection-testing-and-defect-follow-through).
 
@@ -90,21 +95,20 @@ For team-wide requirements that support this season's implementation, see the po
 - Keep connectors out of moving e-chains.
 - Plan protected, serviceable cable routes before assembly.
 - Label both ends of each cable with its function and port number.
-- Keep the PDP, breaker, radio, RSL, and USB hub easy to reach.
+- Keep the PDP, breaker, radio, SystemCore, and USB hub easy to reach.
 - Secure radio and USB cables and protect connectors from impacts.
 - Use 4 AWG battery wire and SB120 connectors; keep battery cables short.
 - Mount the battery securely with access from above, not below the robot.
-- Use the team's battery bracket and retaining strip with two wing nuts.
 - Replace the battery after each match; test it before marking it charged.
 - Avoid deep discharge during practice; rotate batteries onto the charger.
 
 ## 5 Main Breaker
 
-The 120A main breaker must be located so that it is easily accessible while setting up the robot on the game field.  I must be located so the robot can be disabled without requiring a person to stick there hand into the robot.  Only a **new** 120A main breaker will be used on the robot.
+The 120A main breaker must be located so that it is easily accessible while setting up the robot on the game field.  It must be located so the robot can be disabled without requiring a person to stick their hand into the robot.  Only a **new** 120A main breaker will be used on the robot.  **DO NOT** use lock tight on electrical connections.
 
 ## 6 CTRE Pigeon
 
-The Pigeon must be located on the belly pan as close to the center of the robot, as defined by the location of the swerve drive modules, as possible.
+The Pigeon, an inertial navigation module, must be located on the belly pan as close to the center of the robot, as defined by the location of the swerve drive modules, as possible. The Pigeon must be mounted as rigidly as possible to the frame of the robot. The Pigeon must be wired into the same CAN bus as the reset of the drivetrain.
 
 ## 7 CTRE CANivore
 
@@ -116,6 +120,12 @@ Are we planning to use the CANivore this season?
 The power distribution panel (PDP 2\) will be used for distribution of battery voltage to the other robot components.  This must be accessible during robot inspection.  
 
 **Note:** Consider routing cable assembled under the PDP 2 to improve accessibility during robot inspection.
+
+The battery cable must be secured to the PDP 2 using M6 screws and split lock washers. Tighten the screws so they are snug, but do not exceed its 2.5 Nm torque rating.
+
+### 8.1 Circuit Breakers
+
+REV Robotics circuit breakers are preferred. CTRE circuit breakers are also allowed when their ratings and compatibility meet the game rules. Assign PDP ports to keep high-current wire runs short and **minimize IR (voltage) loss**; matching motor CAN IDs to PDP port numbers is not required.
 
 ## 9 Vivid Hosting FRC Radio
 
@@ -132,7 +142,7 @@ The CTRE Voltage Regulator Module (VRM) provides regulated **12 V** and **5 V** 
 - Disconnect the robot battery before adding or changing VRM wiring.
 - Power the VRM from a protected PDP output. The CTRE guide specifies a **20 A fused PDP supply** for this VRM; confirm the 2027 game rules and the installed PDP 2 output before connecting it.
 - Connect positive and negative wires to the marked terminals. Check polarity before powering on.
-- Use wire that fits the VRM's Weidmüller terminals: **16–24 AWG**, according to the CTRE guide.
+- Use **18 AWG** wire with VRM's Weidmüller terminals.
 - Choose the correct output for each device: **12 V/500 mA**, **12 V/2 A peak**, **5 V/500 mA**, or **5 V/2 A peak**.
 - Keep the combined load on each 500 mA rail at or below **500 mA**.
 - Keep continuous current on each 2 A rail at or below **1.5 A**; **2 A is a peak rating**, not a continuous rating.
@@ -144,13 +154,15 @@ The CTRE Voltage Regulator Module (VRM) provides regulated **12 V** and **5 V** 
 
 ## 12 Kraken x60 and x44 Motors
 
+The Kraken x60 and x44 motors are the only type of motors used on the competition robot.
+
 ## 13 Swerve Drive Modules
 
-Since driving is the most critical robot function, special consideration is provided for swerve drive control and power distribution.
+The robot will utilize the Swerve Drive Specialties Mk5n swerve module.  Since driving is the most critical robot function, special consideration is provided for swerve drive control and power distribution.
 
 ### 13.1 Swerve Motors
 
-Each swerve module is driven by a Kraken X60 motor and Kraken X44, a drive motor and a steering motor, respectively.  Except for the termination at the motor, each motor is connected to the PDP through a single continuous wire harness without any series connectors.  The termination at the motor consists of a \#4 and \#6 crimp-on ring terminals.  All connections to the motor must include split lock washers to prevent the screws retaining the ring terminals from backing out the motor.  Each drive motor is protected by a 40A circuit breaker, and each steering motor is protected by a 40A circuit breaker.  The drive motor power supply wires between the PDP2 and drive motor will be made as short and direct as possible.
+Each swerve module is driven by a Kraken X60 motor and Kraken X44, a drive motor and a steering motor, respectively.  Except for the termination at the motor, each motor is connected to the PDP through a single continuous wire harness without any series connectors.  The termination at the motor consists of a \#4 and \#6 crimp-on ring terminals.  All connections to the motor must include split lock washers to prevent the screws retaining the ring terminals from backing out the motor.  Each drive motor is protected by a 40A circuit breaker, and each steering motor is protected by a 30A or 40A circuit breaker.  The drive motor power supply wires between the PDP2 and drive motor will be made as short and direct as possible.
 
 ### 13.2 Pigeon & CANivore
 
@@ -170,7 +182,7 @@ Cable assemblies consist of a collection of wires and connectors.  They consist 
 
 ## 16 Wire
 
-The robot will be wired using stranded wire of varying gauges as described in the following table.  All cable assemblies will be strain relieved by securing them to the robot structure.
+The robot will be wired using stranded wire of varying gauges as described in the following table.  All cable assemblies will be strain relieved by securing them to the robot structure.  Highly flexible silicon insulated with is generally preferred; however, stiffer PVC-insulated wire is also allowed. Select insulation based on flexibility, routing, durability, and current game rules.
 
 | AWG | Color | Protection | Application |
 | :---- | :---- | :---- | :---- |
@@ -178,7 +190,7 @@ The robot will be wired using stranded wire of varying gauges as described in th
 | 10 AWG | Red / Black | 40 A / 30 A | Motor Controller / Motor |
 | 18 AWG | Red / Black | 10 A / 20 A | RoboRIO Power, VRM Power, Radio Power |
 | 22 AWG | Red / Black | N/A | RSL Power |
-| 22 AWG | Green / Yellow | N/A | CAN Bus (CTRE wire only) |
+| 22 AWG | Green / *Color* | N/A | CAN Bus (CTRE wire only) |
 | 22 AWG | Red / White / Black | N/A | PWM Control / Sensors |
 
 ### 16.1 Ethernet Cables
@@ -205,19 +217,27 @@ All robot batteries will use 4 AWG wire and SB-120 connectors.  The wire routing
 
 **Zip ties are required on all PP45 connections** to help keep the connectors together. Install ties so they do not pull on wires or damage the housings. Inspect the ties before every event.
 
+Attach the red and black portions of the connector together with the red connector on the right side as shown in the image below.
+
+<img src="../images/PP45%20PP15%20Connector%20Orientation.jpg" alt="PP45 / PP15 Connector Orientation" width="600">
+
 ### 17.3 3M 381 Series Connectors
+
+The 3M 381 series connectors are used for distributing  regulated 12V power to the CTRE CANcoders. The connector support both butt and spliced connections.
 
 ### 17.4 Wire Ferrules
 
-**Open question:** Decide which wire ferrules to use, or whether a different approved termination is more reliable. Test candidate connections with the actual terminals before selecting a standard. Follow connector manufacturer instructions.
+Wire ferrules are used to terminate 18 AWG wire at the VRM's Weidmüller terminals. 
+
+**Open question:** Decide which wire ferrules to use with the PDP 2, or whether a different approved termination is more reliable. Test candidate connections with the actual terminals before selecting a standard. Follow connector manufacturer instructions.
 
 ### 17.5 Butt Splices
 
+Red butt splice connectors are used to join 22 AWG wire to 18 AWG wire. Strip off twice the normal amount of insulation from the 22 AWG wire and fold the wire in half length-wise before inserting it into the butt splice connector.
+
 ### 17.6 Ring Terminals
 
-PVC-insulated wire is allowed but is not required. Select insulation based on flexibility, routing, durability, and current game rules.
-
-REV Robotics circuit breakers are preferred. CTRE circuit breakers are also allowed when their ratings and compatibility meet the game rules. Assign PDP ports to keep high-current wire runs short and **minimize IR (voltage) loss**; matching motor CAN IDs to PDP port numbers is not required.
+Ring terminals are used to attach wires to Kraken motors. Split lock washers must be used when attaching ring terminals to the Kraken motor. **DO NOT** use lock tight on electrical connections.
 
 ### 17.7 Molex SL Connectors
 
@@ -234,7 +254,7 @@ Molex SL connectors are the team standard for CAN wiring. Use **keyed, latching 
 
 **Molex SL Connector Parts List (to be completed)**
 
-Record each approved connector housing, crimp contact, TPA insert, and other related part in the table below. Leave entries blank until the team confirms the parts.
+**To Do:** Record each approved connector housing, crimp contact, TPA insert, and other related part in the table below. Leave entries blank until the team confirms the parts.
 
 | Team Part Number | Manufacturer | MPN | Description |
 | --- | --- | --- | --- |
@@ -245,7 +265,6 @@ Record each approved connector housing, crimp contact, TPA insert, and other rel
 |  |  |  |  |
 |  |  |  |  |
 
-See [Limelight FIRST Control System Cable Specifications](https://downloads.limelightvision.io/documents/systemcore_motioncore_cable_specifications.pdf) for the connector and contact recommendations.
 
 ## 18 Robot Mechatronics Design Specification
 
@@ -434,7 +453,7 @@ Complete before releasing drawings for fabrication.
 - [ ] Assign a dedicated drivetrain CAN bus.
 - [ ] Assign CAN IDs to each device.
 - [ ] Draw each CAN bus.
-- [ ] Mark both 120-ohm CAN terminations.
+- [ ] Mark all 120-ohm CAN terminations.
 - [ ] Choose a color or label for each CAN bus.
 
 ### 20.2 Connectors and Harnesses
@@ -566,3 +585,41 @@ Use this team checklist before official inspection; also follow the current FIRS
 - [ ] Assign an owner to each defect.
 - [ ] Fix all inspection-blocking defects.
 - [ ] Record the date and reviewer.
+
+## 22 Robot First Turn On Checklist
+
+Complete this checklist before the first power-up of a new robot and before powering the robot after any control-system modification or repair. Start a new checklist after each additional change. For a new robot, check the whole robot; after later work, check the changed parts and anything connected to or affected by them. Mark an item N/A only when it does not apply, and write why. Do not apply power until every applicable check passes and each defect is corrected and rechecked. Follow the team [wiring reliability policy](../policies/Wiring%20Reliability.md#5-inspection-testing-and-defect-follow-through), including its cable-testing and circuit-review requirements.
+
+- [ ] Verify the battery is disconnected from the robot.
+- [ ] For wiring changes, compare each changed connection with the robot mechatronics specification document. Update the specification document if it no longer matches the robot.
+- [ ] For each changed SystemCore CAN connector, including the 2-pin-to-3-pin adapter, confirm pin numbers and connector orientation against the production hardware and approved pinout. Resolve TBD physical pin numbers before use.
+- [ ] Inspect each changed crimp and terminal before installation.
+- [ ] Confirm changed cable assemblies are secured to the robot structure for strain relief, check that Molex SL CAN connector latches hold, and keep those connectors out of moving e-chains.
+- [ ] For each changed power circuit, verify the wire gauge and fuse or breaker rating against the requirements for that circuit in this plan and the current FRC rules.
+- [ ] For each changed VRM output, confirm that connected devices use the correct voltage, add their expected current draws, and compare the total with the rail limits in section 11. Do not exceed 500 mA on a 500 mA rail or 1.5 A continuous on a 2 A rail.
+- [ ] Before installing each new or repaired cable or adapter, use a multimeter's continuity setting to check each assigned pin against its documented pinout. Keep the cable disconnected from the robot and other powered equipment while testing. Record test results for adapters and other nonstandard cables.
+- [ ] Apply power after all applicable checks pass.
+- [ ] After correcting a defect, repeat the applicable checks for the repaired part and its connections.
+
+## 23 Controls Maintenance Checklist
+
+The following controls items must be regularly inspected and maintained:
+
+### Between Match Items
+
+- [ ] Replace the robot battery.
+- [ ] Log the voltage of the used, partially discharge battery.
+- [ ] Log the voltage of the freshly charged battery.
+- [ ] Complete the Robot First Turn On Checklist after making modifications or repairs to the robot.
+
+### Daily Items
+
+- [ ] Check the torque of the nuts attaching the battery cable to the main breaker.
+- [ ] Check the torque of the screws attaching the battery cable to the PDP 2.
+- [ ] Check the torque if the fasteners securing the battery cable to the battery terminals on all batteries.
+- [ ] Perform a functional check of the robot before the first match of the day.
+
+### Between Event Items
+
+- [ ] Reseat the wire ferrules in all Weidmüller connectors (VRM, etc.).
+- [ ] Complete the Robot Inspection Checklist after making modifications or repairs to the robot.
