@@ -21,6 +21,75 @@ The master instance of this document is located at [2027 Steel Ridge Controls Pl
 - **Neo Pixel:** Will the robot include any Neo Pixel LEDs?
 - **3M Link Connector:**  Which wire color is assigned to pin 1 of the #M Link connector?
 
+## Table of Contents
+
+- [Changes to this Document](#changes-to-this-document)
+- [Open Questions](#open-questions)
+- [1 Major Components](#1-major-components)
+- [2 Limelight System Core](#2-limelight-system-core)
+- [3 SystemCore Connector Pinouts](#3-systemcore-connector-pinouts)
+  - [3.1 SystemCore CAN Ports](#31-systemcore-can-ports)
+  - [3.2 Steel Ridge 2-Pin to 3-Pin CAN Adapter](#32-steel-ridge-2-pin-to-3-pin-can-adapter)
+  - [3.3 Other SystemCore I/O](#33-other-systemcore-io)
+- [4 Wiring and Battery Reliability](#4-wiring-and-battery-reliability)
+- [5 Main Breaker](#5-main-breaker)
+- [6 CTRE Pigeon](#6-ctre-pigeon)
+- [7 CTRE CANivore](#7-ctre-canivore)
+- [8 CTRE Power Distribution Panel 2](#8-ctre-power-distribution-panel-2)
+  - [8.1 Circuit Breakers](#81-circuit-breakers)
+- [9 Vivid Hosting FRC Radio](#9-vivid-hosting-frc-radio)
+- [10 Limelight 4](#10-limelight-4)
+- [11 CTRE Voltage Regulator Module](#11-ctre-voltage-regulator-module)
+- [12 Kraken x60 and x44 Motors](#12-kraken-x60-and-x44-motors)
+- [13 Swerve Drive Modules](#13-swerve-drive-modules)
+  - [13.1 Swerve Motors](#131-swerve-motors)
+  - [13.2 Pigeon & CANivore](#132-pigeon--canivore)
+  - [13.3 CANcoders](#133-cancoders)
+- [14 NeoPixel LEDs](#14-neopixel-leds)
+- [15 Cable Assemblies](#15-cable-assemblies)
+- [16 Wire](#16-wire)
+  - [16.1 Ethernet Cables](#161-ethernet-cables)
+  - [16.2 USB Cables](#162-usb-cables)
+  - [16.3 CAN Bus](#163-can-bus)
+- [17 Connectors](#17-connectors)
+  - [17.1 SB120 Battery Connectors](#171-sb120-battery-connectors)
+  - [17.2 Anderson Powerpole PP45 & PP15 Connectors](#172-anderson-powerpole-pp45--pp15-connectors)
+  - [17.3 3M 381 Series Connectors](#173-3m-381-series-connectors)
+  - [17.4 Wire Ferrules](#174-wire-ferrules)
+  - [17.5 Butt Splices](#175-butt-splices)
+  - [17.6 Ring Terminals](#176-ring-terminals)
+  - [17.7 Molex SL Connectors](#177-molex-sl-connectors)
+- [18 Robot Mechatronics Design Specification](#18-robot-mechatronics-design-specification)
+  - [18.1 Document Format and Revision History](#181-document-format-and-revision-history)
+  - [18.2 Robot Description and Design Priorities](#182-robot-description-and-design-priorities)
+  - [18.3 Mechanical Design](#183-mechanical-design)
+  - [18.4 Controls Design and Power Distribution](#184-controls-design-and-power-distribution)
+  - [18.5 Motor Controller Table](#185-motor-controller-table)
+  - [18.6 Sensor Table](#186-sensor-table)
+  - [18.7 Power Distribution Tree](#187-power-distribution-tree)
+  - [18.8 CAN Bus Block Diagram](#188-can-bus-block-diagram)
+  - [18.9 Other Electrical Devices](#189-other-electrical-devices)
+  - [18.10 Software Design](#1810-software-design)
+  - [18.11 References and Design Review](#1811-references-and-design-review)
+- [19 Indicator Lights and Diagnostics](#19-indicator-lights-and-diagnostics)
+  - [19.1 Controller, Radio, and Vision](#191-controller-radio-and-vision)
+  - [19.2 Power and CAN Devices](#192-power-and-can-devices)
+- [20 Design Review Checklist](#20-design-review-checklist)
+  - [Rules and Architecture](#rules-and-architecture)
+  - [Connectors and Harnesses](#connectors-and-harnesses)
+  - [Power and Mechanical Layout](#power-and-mechanical-layout)
+  - [Documentation and Training](#documentation-and-training)
+- [21 Robot Inspection Checklist](#21-robot-inspection-checklist)
+  - [Before Power-On](#before-power-on)
+  - [CAN and Low-Voltage Wiring](#can-and-low-voltage-wiring)
+  - [Power-On and Communications](#power-on-and-communications)
+  - [Functional Test and Sign-Off](#functional-test-and-sign-off)
+- [22 Robot First Turn On Checklist](#22-robot-first-turn-on-checklist)
+- [23 Controls Maintenance Checklist](#23-controls-maintenance-checklist)
+  - [Between Match Items](#between-match-items)
+  - [Daily Items](#daily-items)
+  - [Between Event Items](#between-event-items)
+
 ## 1 Major Components
 
 The following major components make up the robot control system.
@@ -462,7 +531,7 @@ alled hardware.
 
 Complete before releasing drawings for fabrication.
 
-### 20.1 Rules and Architecture
+### Rules and Architecture
 
 - [ ] Review the 2027 FRC game manual.
 - [ ] Confirm SystemCore and radio rules.
@@ -475,7 +544,7 @@ Complete before releasing drawings for fabrication.
 - [ ] Mark all 120-ohm CAN terminations.
 - [ ] Choose a color or label for each CAN bus.
 
-### 20.2 Connectors and Harnesses
+### Connectors and Harnesses
 
 - [ ] Verify SystemCore CAN High physical pin.
 - [ ] Verify SystemCore CAN Low physical pin.
@@ -493,7 +562,7 @@ Complete before releasing drawings for fabrication.
 - [ ] Plan wire strain relief.
 - [ ] Keep connectors out of moving chains.
 
-### 20.3 Power and Mechanical Layout
+### Power and Mechanical Layout
 
 - [ ] Confirm top-access battery mounting.
 - [ ] Review battery retention hardware.
@@ -513,7 +582,7 @@ Complete before releasing drawings for fabrication.
 - [ ] Protect connectors from impacts.
 - [ ] Require zip ties on PP45 connectors.
 
-### 20.4 Documentation and Training
+### Documentation and Training
 
 - [ ] Complete the cable routing drawing.
 - [ ] Complete the CAN wiring diagram.
@@ -529,7 +598,7 @@ Complete before releasing drawings for fabrication.
 
 Use this team checklist before official inspection; also follow the current FIRST inspection checklist.
 
-### 21.1 Before Power-On
+### Before Power-On
 
 - [ ] Turn the robot off before checking wiring.
 - [ ] Inspect the battery case.
@@ -549,7 +618,7 @@ Use this team checklist before official inspection; also follow the current FIRS
 - [ ] Check **zip ties on every PP45 connection**.
 - [ ] Check PP45 ties do not strain wires.
 
-### 21.2 CAN and Low-Voltage Wiring
+### CAN and Low-Voltage Wiring
 
 - [ ] Check the verified SystemCore CAN pinout.
 - [ ] Check CAN Low connects to team pin 1.
@@ -569,7 +638,7 @@ Use this team checklist before official inspection; also follow the current FIRS
 - [ ] Check Ethernet cable retention.
 - [ ] Check USB hub cable retention.
 
-### 21.3 Power-On and Communications
+### Power-On and Communications
 
 - [ ] Power on in a safe test area.
 - [ ] Confirm SystemCore starts.
@@ -587,7 +656,7 @@ Use this team checklist before official inspection; also follow the current FIRS
 - [ ] Check Limelight communication.
 - [ ] Check vision telemetry.
 
-### 21.4 Functional Test and Sign-Off
+### Functional Test and Sign-Off
 
 - [ ] Enable only in a safe test area.
 - [ ] Confirm the RSL shows enabled.
