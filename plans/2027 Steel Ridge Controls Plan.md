@@ -7,7 +7,7 @@ The following plan highlights design elements that will be incorporated into the
 
 ## Changes to this Document
 
-The master copy of this document is located at [2027 Steel Ridge Controls Plan on GitHub](https://github.com/SteelRidge/SteelRidge/blob/main/plans/2027%20Steel%20Ridge%20Controls%20Plan.md).
+The master copy of this document is located at [2027 Steel Ridge Controls Plan on GitHub](https://github.com/SteelRidgeRobotics/Controls/blob/main/plans/2027%20Steel%20Ridge%20Controls%20Plan.md).
 
 **All permanent changes to this document** must be made to the master copy only, and all other derivative copies of this document should not be modified directly.
 
@@ -155,7 +155,7 @@ If the robot will use a mix of 2-pin and 3-pin CAN bus connectors, an adapter ca
 
 This section sets the team's basic rules for building reliable wiring and handling batteries. These practices help prevent loose connections, reduce voltage loss, and make problems easier to find. Students and mentors should follow them during design, assembly, and inspection.
 
-For team-wide requirements that support this season's implementation, see the policy sections on [Controls Certification](../policies/Wiring%20Reliability.md#2-controls-certification), [CAN Bus](../policies/Wiring%20Reliability.md#21-can-bus), [cable pinout verification and testing](../policies/Wiring%20Reliability.md#22-cable-pinout-verification-and-testing), [power-circuit review](../policies/Wiring%20Reliability.md#33-circuit-by-circuit-power-review), [regulated power](../policies/Wiring%20Reliability.md#32-regulated-power-distribution), [PP45 retention](../policies/Wiring%20Reliability.md#34-pp45-connector-retention), and [inspection and defect follow-through](../policies/Wiring%20Reliability.md#6-inspection-testing-and-defect-follow-through).
+For team-wide requirements that support this season's implementation, see the policy sections on [Controls Certification](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Wiring%20Reliability.md#2-controls-certification), [CAN Bus](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Wiring%20Reliability.md#21-can-bus), [cable pinout verification and testing](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Wiring%20Reliability.md#22-cable-pinout-verification-and-testing), [power-circuit review](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Wiring%20Reliability.md#33-circuit-by-circuit-power-review), [regulated power](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Wiring%20Reliability.md#32-regulated-power-distribution), [PP45 retention](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Wiring%20Reliability.md#34-pp45-connector-retention), and [inspection and defect follow-through](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Wiring%20Reliability.md#5-inspection-testing-and-defect-follow-through).
 
 - Students making controls cables must complete team controls certification.
 - Use the correct crimp tool and inspect every crimp.
@@ -289,7 +289,7 @@ All robot batteries will use 4 AWG wire and SB-120 connectors.  The wire routing
 
 Attach the red and black portions of the connector together with the red connector on the right side, as shown in the linked image.
 
-[PP45 / PP15 Connector Orientation](../images/PP45%20PP15%20Connector%20Orientation.jpg)
+[PP45 / PP15 Connector Orientation](https://github.com/SteelRidgeRobotics/Controls/blob/main/images/PP45%20PP15%20Connector%20Orientation.jpg)
 
 ### 17.3 3M 381 Series Connectors
 
@@ -451,7 +451,7 @@ SLA Battery: 8 V - 13 V
 
 If possible, include a block diagram that shows the signal connections between the System Core and its associated devices.
 
-See the [example control block diagram](example%20control%20block%20diagram.mmd).
+See the [example control block diagram](https://github.com/SteelRidgeRobotics/Controls/blob/main/plans/example%20control%20block%20diagram.mmd).
 
 ### 18.9 Other Electrical Devices
 
@@ -666,7 +666,7 @@ Use this team checklist before official inspection; also follow the current FIRS
 
 ## 22 Robot First Turn On Checklist
 
-Complete this checklist before the first power-up of a new robot and before powering the robot after any control-system modification or repair. Start a new checklist after each additional change. For a new robot, check the whole robot; after later work, check the changed parts and anything connected to or affected by them. Mark an item N/A only when it does not apply, and write why. Do not apply power until every applicable check passes and each defect is corrected and rechecked. Follow the team [wiring reliability policy](../policies/Wiring%20Reliability.md#5-inspection-testing-and-defect-follow-through), including its cable-testing and circuit-review requirements.
+Complete this checklist before the first power-up of a new robot and before powering the robot after any control-system modification or repair. Start a new checklist after each additional change. For a new robot, check the whole robot; after later work, check the changed parts and anything connected to or affected by them. Mark an item N/A only when it does not apply, and write why. Do not apply power until every applicable check passes and each defect is corrected and rechecked. Follow the team [wiring reliability policy](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Wiring%20Reliability.md#5-inspection-testing-and-defect-follow-through), including its cable-testing and circuit-review requirements.
 
 - [ ] Verify the battery is disconnected from the robot.
 - [ ] For wiring changes, compare each changed connection with the robot mechatronics specification document. Update the specification document if it no longer matches the robot.
