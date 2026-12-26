@@ -2,7 +2,7 @@
 A collection of tips for managing batteries at Steel Ridge Robotics.
 
 ## Battery Management Policy
-The team follows a written [Battery Management Policy](policies/Team%206343%20Battery%20Management%20Policy%20V2.0.pdf).
+The team follows a written [Battery Management Policy](Team%206343%20Battery%20Management%20Policy%20V2.0.pdf).
 
 ## Battery Reliability
 The most important aspect of maintaining healthy batteries is keeping them charged.
@@ -63,30 +63,3 @@ It was time-consuming to reach under the robot to swap the batteries between mat
 It was difficult to verify battery mounting when placing the robot on the field.
 As a result, the team decided to always located the battery on the top of the robot.
 
-### SB120 connectors
-The team used to use 6 AWG wire and SB50 connectors with their batteries.
-However, when the team switched from tank drive to swerve drive, the average load on the battery increased resulting in more frequent brown outs even when using freshly charged batteries.
-To reduce the "IR drop" across the battery cable and connector, the team switched to 4 AWG wire and SB120 connectors.
-This made a big improvement and eliminated the brown out problem.
-
-### Battery Cable Length
-To minimize "IR" loss use the shortest feasible battery wires on the robot.
-
-#### "IR" Loss
-All wires at room temperature have a finite resistance.
-When current flows through a wire it develops a voltage drop along its length according to Ohm's Law.
-Ohm's Law state that voltage across a resistance (i.e. length of wire) is equal to the current flowing through the resistance times the value of the resistance.
-
-$$
-V = I * R
-$$
-
-Therefore, the larger the resistance the larger the voltage drop seen along the length of a wire for a given current.
-This is known colloquially as "IR" loss.
-For a robot, the voltage loss is seen as a reduction in the available battery voltage. 
-
-### Cable Lugs
-The change to 4 AWG stranded wire forced the team to find a replacement crimp on wire lug.
-This took longer than expected because the lugs available at AndyMark and Amazon were not compatible with our hydraulic crimp tool.
-Eventually, we found a lug made by Würth Elektronik we could purchase from Mouser.
-The manufacturer part number is [5580625](datasheets/Wurth%20WA-CLUG%204%20AWG%20M6%205580625.pdf) (Mouser P/N: [710-5580625](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/5580625?qs=lykWx4dhCCEDl15AgBRUJQ%3D%3D))

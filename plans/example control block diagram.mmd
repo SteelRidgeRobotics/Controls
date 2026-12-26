@@ -1,0 +1,9 @@
+flowchart TD
+    Controller[System Core] <-->|CAN 0| CoderFR[Front Right CANcoder]
+
+    Controller <-->|CAN 1| MotorElev1[Elevator Motor 1]
+    MotorElev1 <--> MotorElev2[Elevator Motor 2]
+
+    Controller <-->|CAN 2| MotorIntake[Intake Motor]
+
+    Controller --> RSL[Robot Signal Light]
