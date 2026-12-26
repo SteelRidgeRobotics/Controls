@@ -7,9 +7,9 @@ The following plan highlights design elements that will be incorporated into the
 
 ## Changes to this Document
 
-The master instance of this document is located at [2027 Steel Ridge Controls Plan on GitHub](https://github.com/SteelRidge/SteelRidge/blob/main/plans/2027%20Steel%20Ridge%20Controls%20Plan.md).
+The master copy of this document is located at [2027 Steel Ridge Controls Plan on GitHub](https://github.com/SteelRidge/SteelRidge/blob/main/plans/2027%20Steel%20Ridge%20Controls%20Plan.md).
 
-**All changes to this document** must be made to the master instance only, and all other copies of this document must not be modified directly.
+**All permanent changes to this document** must be made to the master copy only, and all other derivative copies of this document should not be modified directly.
 
 ## Open Questions
 
