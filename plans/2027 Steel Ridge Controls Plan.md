@@ -287,9 +287,9 @@ All robot batteries will use 4 AWG wire and SB-120 connectors.  The wire routing
 
 **Zip ties are required on all PP45 connections** to help keep the connectors together. Install ties so they do not pull on wires or damage the housings. Inspect the ties before every event.
 
-Attach the red and black portions of the connector together with the red connector on the right side as shown in the image below.
+Attach the red and black portions of the connector together with the red connector on the right side, as shown in the linked image.
 
-<img src="../images/PP45%20PP15%20Connector%20Orientation.jpg" alt="PP45 / PP15 Connector Orientation" width="600">
+[PP45 / PP15 Connector Orientation](../images/PP45%20PP15%20Connector%20Orientation.jpg)
 
 ### 17.3 3M 381 Series Connectors
 
@@ -451,17 +451,7 @@ SLA Battery: 8 V - 13 V
 
 If possible, include a block diagram that shows the signal connections between the System Core and its associated devices.
 
-```mermaid
-flowchart TD
-    Controller[System Core] <-->|CAN 0| CoderFR[Front Right CANcoder]
-    
-    Controller <-->|CAN 1| MotorElev1[Elevator Motor 1]
-    MotorElev1 <--> MotorElev2[Elevator Motor 2]
-
-    Controller <-->|CAN 2| MotorIntake[Intake Motor]
-    
-    Controller --> RSL[Robot Signal Light]
-```
+See the [example control block diagram](example%20control%20block%20diagram.mmd).
 
 ### 18.9 Other Electrical Devices
 
