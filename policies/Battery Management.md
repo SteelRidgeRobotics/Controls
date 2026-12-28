@@ -2,7 +2,7 @@
 A collection of tips for managing batteries at Steel Ridge Robotics.
 
 ## Battery Management Policy
-The team follows a written [Battery Management Policy](Team%206343%20Battery%20Management%20Policy%20V2.0.pdf).
+The team follows a written [Battery Management Policy](https://github.com/SteelRidgeRobotics/Controls/blob/main/policies/Team%206343%20Battery%20Management%20Policy%20V2.0.pdf).
 
 ## Battery Reliability
 The most important aspect of maintaining healthy batteries is keeping them charged.
